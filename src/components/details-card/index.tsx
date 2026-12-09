@@ -58,6 +58,24 @@ const getFormattedMastodonValue = (
   }
 };
 
+// Simple wiggle-line icon. Inherits color and size from the surrounding text,
+// like the react-icons used for the other social links.
+const AirwigglesIcon: React.FC = () => (
+  <svg
+    viewBox="0 0 24 24"
+    width="1em"
+    height="1em"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0" />
+  </svg>
+);
+
 const ListItem: React.FC<{
   icon: React.ReactNode;
   title: React.ReactNode;
@@ -398,13 +416,7 @@ const DetailsCard = ({ profile, loading, social, github }: Props) => {
               )}
               {social?.airwiggles && (
                 <ListItem
-                  icon={
-                    <img
-                      src="/images/airwiggles.png"
-                      alt="Airwiggles"
-                      className="w-4 h-4 object-contain"
-                    />
-                  }
+                  icon={<AirwigglesIcon />}
                   title="Airwiggles:"
                   value={social.airwiggles
                     .replace(/^https?:\/\//, '')
